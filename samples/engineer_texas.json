@@ -1,0 +1,73 @@
+{
+  "role": "Software Engineer",
+  "location": "Houston, Texas",
+  "summary": "The market for Software Engineer in Houston, Texas features 44 relevant postings from employers such as Elastic and Actalent. Median annual pay is 139,650 USD, though pay is only disclosed in 9% of postings. Top skills requested include C++, APIs, and Elasticsearch.",
+  "insights": [
+    {
+      "statement": "44 relevant open postings found; median posting age 5 days; 55% posted in the last 7 days.",
+      "confidence": "High",
+      "postings_count": 44
+    },
+    {
+      "statement": "Top hiring employers: Elastic (12), Actalent (3), Amentum (2).",
+      "confidence": "Medium",
+      "postings_count": 21
+    },
+    {
+      "statement": "9% of postings (4 of 44) disclose real pay.",
+      "confidence": "High",
+      "postings_count": 44
+    },
+    {
+      "statement": "Median annual pay USD 139,650; middle 50% between 128,700 and 166,575.",
+      "confidence": "Low",
+      "postings_count": 4
+    },
+    {
+      "statement": "Most requested skills (each counted once per posting): C++ (4), APIs (2), Lucene (2), Elasticsearch (2), Agile (2).",
+      "confidence": "High",
+      "postings_count": 44
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": null,
+    "salary_note": "Too few postings disclose pay (4) to recommend a salary band.",
+    "top_skills": [
+      "C++",
+      "APIs",
+      "Lucene",
+      "Elasticsearch",
+      "Agile",
+      "C",
+      "Bitbucket",
+      "Python"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "We only observe demand and postings data here, but 55% posted in the last 7 days indicates active employer competition."
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What specific type of engineering role are you looking for (e.g., Software, Mechanical, Civil)?",
+        "answer": "Software"
+      },
+      {
+        "question": "Which city or metropolitan area in Texas would you like to target?",
+        "answer": "Houston"
+      }
+    ],
+    "postings_fetched": 47,
+    "postings_relevant": 44,
+    "postings_analysed_for_skills": 44,
+    "search_retries_used": 0,
+    "assumptions": [
+      "Assumed USD currency based on Texas location",
+      "Assumed standard software engineer role",
+      "Fetch round 1: 50 raw postings, 47 unique, 44 relevant."
+    ],
+    "errors": []
+  }
+}
