@@ -5,15 +5,26 @@ import streamlit as st
 from langgraph.types import Command
 
 from scout.graph import build_graph
+from scout import llm, tools
+
+# Save original live implementations before demo mode patches them
+REAL_STRUCTURED = llm.structured
+REAL_PLAN_TOOL_CALLS = llm.plan_tool_calls
+REAL_HTTP_GET = tools._http_get
 
 st.set_page_config(page_title="Talent Market Scout", page_icon="🔎")
 st.title("🔎 Talent Market Scout")
 
 demo_mode = st.sidebar.checkbox("Demo mode (offline, synthetic data)", value=False)
 confirm = st.sidebar.checkbox("Let me approve the search plan", value=False)
+
 if demo_mode:
     from scout import demo
     demo.install()
+else:
+    llm.structured = REAL_STRUCTURED
+    llm.plan_tool_calls = REAL_PLAN_TOOL_CALLS
+    tools._http_get = REAL_HTTP_GET
 
 
 @st.cache_resource
