@@ -109,7 +109,6 @@ if ss.pending:
 
 
 if ss.result:
-    st.write("DEBUG - Result keys:", list(ss.result.keys()))
 
     if "markdown" in ss.result and "brief" in ss.result:
         st.markdown(ss.result["markdown"])
