@@ -42,14 +42,20 @@ def advance(inp):
     with st.spinner("Working..."):
         r = g.invoke(inp, ss.cfg)
 
+    st.write("DEBUG - Keys inside advance:", list(r.keys()))
+
     interrupts = r.get("_interrupt_", [])
 
-    if interrupts:
+    st.write("DEBUG - Interrupt count:", len(interrupts))
+
+    if "_interrupt_" in r and interrupts:
         ss.pending = interrupts[0].value
         ss.result = None
+        st.write("DEBUG - Clarification detected!")
     else:
         ss.pending = None
         ss.result = r
+        st.write("DEBUG - No interrupt detected!")
 
 
 if ss.cfg is None or (ss.pending is None and ss.result is not None):
