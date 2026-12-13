@@ -42,21 +42,14 @@ def advance(inp):
     with st.spinner("Working..."):
         r = g.invoke(inp, ss.cfg)
 
-    st.write("DEBUG - Keys inside advance:", list(r.keys()))
-
     interrupts = r.get("_interrupt_", [])
-
-    st.write("DEBUG - Interrupt count:", len(interrupts))
 
     if interrupts:
         ss.pending = interrupts[0].value
         ss.result = None
-        st.write("DEBUG - Clarification detected!")
     else:
         ss.pending = None
         ss.result = r
-        st.write("DEBUG - No interrupt detected!")
-
 
 if ss.cfg is None or (ss.pending is None and ss.result is not None):
     with st.form("req"):
@@ -92,18 +85,6 @@ if ss.pending:
 
             if st.form_submit_button("Continue"):
                 advance(Command(resume=answers))
-                st.rerun()
-    else:
-        st.info("Review the search plan.")
-        st.json(p["plan"])
-
-        with st.form("plan"):
-            titles = st.text_input(
-                "Override job titles (comma-separated) or leave blank to approve"
-            )
-
-            if st.form_submit_button("Approve"):
-                advance(Command(resume=titles))
                 st.rerun()
 
 
