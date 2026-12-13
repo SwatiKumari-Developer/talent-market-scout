@@ -4,12 +4,13 @@ It exists so the *graph logic* (routing, pause/resume, retries, Send fan-out, st
 verified without API keys. It is NOT used in real runs. Output from it is synthetic.
 """
 import ast
-import os
 import random
 import re
 from datetime import datetime, timedelta, timezone
 
 from . import llm, tools
+from .schemas import (BatchSkills, BriefNarrative, ParsedRequest, PostingSkills, SearchPlan)
+
 # Save the original live functions before demo mode patches them.
 _REAL_STRUCTURED = llm.structured
 _REAL_PLAN_TOOL_CALLS = llm.plan_tool_calls
@@ -21,7 +22,6 @@ def restore():
     llm.structured = _REAL_STRUCTURED
     llm.plan_tool_calls = _REAL_PLAN_TOOL_CALLS
     tools._http_get = _REAL_HTTP_GET
-from .schemas import (BatchSkills, BriefNarrative, ParsedRequest, PostingSkills, SearchPlan)
 
 CITY_COUNTRY = {"bangalore": "in", "bengaluru": "in", "mumbai": "in", "delhi": "in", "hyderabad": "in",
                 "texas": "us", "houston": "us", "austin": "us", "dallas": "us", "seattle": "us", "london": "gb",
