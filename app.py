@@ -48,7 +48,7 @@ def advance(inp):
 
     st.write("DEBUG - Interrupt count:", len(interrupts))
 
-    if "_interrupt_" in r and interrupts:
+    if interrupts:
         ss.pending = interrupts[0].value
         ss.result = None
         st.write("DEBUG - Clarification detected!")
