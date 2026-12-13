@@ -10,6 +10,17 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from . import llm, tools
+# Save the original live functions before demo mode patches them.
+_REAL_STRUCTURED = llm.structured
+_REAL_PLAN_TOOL_CALLS = llm.plan_tool_calls
+_REAL_HTTP_GET = tools._http_get
+
+
+def restore():
+    """Restore the real LLM and HTTP functions."""
+    llm.structured = _REAL_STRUCTURED
+    llm.plan_tool_calls = _REAL_PLAN_TOOL_CALLS
+    tools._http_get = _REAL_HTTP_GET
 from .schemas import (BatchSkills, BriefNarrative, ParsedRequest, PostingSkills, SearchPlan)
 
 CITY_COUNTRY = {"bangalore": "in", "bengaluru": "in", "mumbai": "in", "delhi": "in", "hyderabad": "in",
@@ -112,4 +123,3 @@ def install(totals: dict | None = None):
     """Patch the LLM + HTTP layers (call once at start)."""
     llm.structured, llm.plan_tool_calls = fake_structured, fake_plan_tool_calls
     tools._http_get = make_http(totals)
-    os.environ.setdefault("ADZUNA_APP_ID", "demo"); os.environ.setdefault("ADZUNA_APP_KEY", "demo")
