@@ -42,10 +42,14 @@ def advance(inp):
     with st.spinner("Working..."):
         r = g.invoke(inp, ss.cfg)
 
-    if r.get("_interrupt_"):
-        ss.pending, ss.result = r["_interrupt_"][0].value, None
+    interrupts = r.get("_interrupt_", [])
+
+    if interrupts:
+        ss.pending = interrupts[0].value
+        ss.result = None
     else:
-        ss.pending, ss.result = None, r
+        ss.pending = None
+        ss.result = r
 
 
 if ss.cfg is None or (ss.pending is None and ss.result is not None):
