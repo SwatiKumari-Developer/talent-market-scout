@@ -98,20 +98,33 @@ if ss.pending:
 
 
 if ss.result:
-    st.markdown(ss.result["markdown"])
+    st.write("DEBUG - Result keys:", list(ss.result.keys()))
 
-    c1, c2 = st.columns(2)
-    c1.download_button(
-        "Download JSON",
-        json.dumps(ss.result["brief"], indent=2),
-        "brief.json",
-    )
-    c2.download_button(
-        "Download Markdown",
-        ss.result["markdown"],
-        "brief.md",
-    )
+    if "markdown" in ss.result and "brief" in ss.result:
+        st.markdown(ss.result["markdown"])
 
-    if st.button("New request"):
-        ss.cfg = ss.pending = ss.result = None
-        st.rerun()
+        c1, c2 = st.columns(2)
+
+        c1.download_button(
+            "Download JSON",
+            json.dumps(ss.result["brief"], indent=2),
+            "brief.json",
+        )
+
+        c2.download_button(
+            "Download Markdown",
+            ss.result["markdown"],
+            "brief.md",
+        )
+
+        if st.button("New request"):
+            ss.cfg = ss.pending = ss.result = None
+            st.rerun()
+
+    else:
+        st.error("The graph did not return a complete report.")
+        st.json(ss.result)
+
+        if st.button("Clear result and try again"):
+            ss.cfg = ss.pending = ss.result = None
+            st.rerun()
