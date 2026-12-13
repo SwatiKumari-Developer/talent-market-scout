@@ -87,6 +87,20 @@ if ss.pending:
                 advance(Command(resume=answers))
                 st.rerun()
 
+    elif p["type"] == "approve_plan":
+        st.info("Review the search plan before proceeding.")
+        st.json(p["plan"])
+
+        with st.form("plan"):
+            titles = st.text_input(
+                "Override job titles (comma-separated) "
+                "or leave blank to approve"
+            )
+
+            if st.form_submit_button("Approve"):
+                advance(Command(resume=titles))
+                st.rerun()
+
 
 if ss.result:
     st.write("DEBUG - Result keys:", list(ss.result.keys()))
