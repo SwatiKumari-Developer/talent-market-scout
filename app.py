@@ -88,18 +88,24 @@ if ss.pending:
                 st.rerun()
 
     elif p["type"] == "approve_plan":
-        st.info("Review the search plan before proceeding.")
-        st.json(p["plan"])
+    st.info("Review the search plan before proceeding.")
+    st.json(p["plan"])
 
-        with st.form("plan"):
-            titles = st.text_input(
-                "Override job titles (comma-separated) "
-                "or leave blank to approve"
-            )
+    with st.form("plan"):
+        titles = st.text_input(
+            "Override job titles (comma-separated) "
+            "or leave blank to approve"
+        )
 
-            if st.form_submit_button("Approve"):
-                advance(Command(resume=titles))
-                st.rerun()
+        if st.form_submit_button("Approve"):
+            advance(Command(resume={
+                "titles": [
+                    t.strip()
+                    for t in titles.split(",")
+                    if t.strip()
+                ]
+            }))
+            st.rerun()
 
 
 if ss.result:
