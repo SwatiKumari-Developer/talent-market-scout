@@ -18,10 +18,16 @@ class LLMError(RuntimeError):
 
 @lru_cache(maxsize=4)
 def get_model(fallback: bool = False):
-    name = os.getenv("FALLBACK_MODEL") if fallback else os.getenv("LLM_MODEL", "claude-sonnet-5-5")
+    name = os.getenv("FALLBACK_MODEL") if fallback else os.getenv(
+        "LLM_MODEL", "gemini-2.5-flash"
+    )
+
     if not name:
         return None
-    return init_chat_model(name, model_provider=os.getenv("LLM_PROVIDER", "anthropic"))
+
+    provider = os.getenv("LLM_PROVIDER", "google_genai")
+
+    return init_chat_model(name, model_provider=provider)
 
 
 def structured(schema, messages, attempts: int = 2):
