@@ -64,14 +64,14 @@ streamlit run app.py                                      # web UI (handles the 
 python scripts/run_samples.py                             # regenerate samples/
 ```
 
-## Verify it works (no API keys needed)
+## Verify it works
 
 ```bash
 pytest -q          # 18 tests: routing, pause/resume on same thread, retries, >200 postings via Send, failures
 python main.py "Engineer, Texas" --demo     # full run with a rule-based LLM stand-in + synthetic jobs
 ```
 The tests use `scout/demo.py` (fake LLM + fake Adzuna) to check the graph logic. They do **not** test real-model
-quality; do a real run with your keys before submitting.
+quality.
 
 ## Known limitations
 
